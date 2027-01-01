@@ -1,0 +1,2 @@
+Pillow>=9.1
+# Python 3.10+, tkinter, FFmpeg 9+ with Windows gfxcapture. See README.md.

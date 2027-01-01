@@ -1,0 +1,6 @@
+{
+  "backend": "llama-mtmd-cli",
+  "executable": "local_vision/llama-b13880/llama-mtmd-cli.exe",
+  "weights": "local_vision/Qwen3-VL-2B-Instruct-Q8_0.gguf",
+  "projector": "local_vision/mmproj-Qwen3-VL-2B-Instruct-Q8_0.gguf"
+}

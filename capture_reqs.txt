@@ -1,0 +1,11 @@
+GevLive: local capture dependency / scope
+=========================================
+Python 3.10+ (standard library). Current machine has python.exe 3.12.10; py.exe does not list installations.
+Gyan FFmpeg 9.1 full for Windows already present in PATH with both ddagrab + gfxcapture filters; no pip package needed for capture.
+Optional Pillow only for Frame.to_pil(). Frame.ppm() is accepted by Tk PhotoImage(format="PPM").
+DXGI screen capture or Windows Graphics Capture (single specific HWND). These are real continuous native video sources in one process/session, not periodic screenshot commands. Target rate is a cap, not guaranteed inference/GUI performance. Capture only after local user clicks Start; no auto-start, network server, disk frames or CPU GDI fallback.
+Prefer single window with a visible consent indicator in the caller. Monitor index is FFmpeg/DXGI output on the chosen GPU, not necessarily Windows display number; on hybrid-GPU systems a given output may be unavailable. WGC of an invalid/closed, protected or elevated window may fail. Failing window capture never silently becomes a desktop capture.
+Frame normalization is scaled to exact requested size (no bars; choose dimensions with native aspect ratio). For source='window', coordinates refer to the window client area without its decoration, so verify the client origin, DPI and current target before every click. Desktop coords refer to selected output only.
+Test: python -B capture.py --self-test. Runs FFmpeg testsrc2 motion, checks changing RGB buffers, timing and cleanup, opens no windows. Testing desktop/user window is deliberately left to the local user.
+
+Verified on the user's Windows laptop: a synthetic 400x225 red/blue Tk test window was captured using WGC only after verifying HWND belongs to the test process PID. Both colors were detected in the RGB stream, and the child process and test window were closed. 5-second synthetic WGC timing (4s measured): 960x540 RGB output, 30-fps target, 25.0 fps delivered; 89 unique color transitions, median 16.0ms, 90th percentile 32.0ms from local redraw request to the raw frame. These measurements are not full-screen capture, UI-preview lag, AI latency or guarantees.
